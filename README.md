@@ -1,97 +1,82 @@
-# WellnessMate AI
+# Alpine Fitness
 
-WellnessMate AI is an integrated Kotlin Android and Java Spring Boot application for recording wellness data and receiving non-diagnostic AI wellness guidance.
+![Kotlin](https://img.shields.io/badge/Kotlin-2.4.0-7F52FF?logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
+![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.12-6DB33F?logo=springboot&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.4-4479A1?logo=mysql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![Caddy](https://img.shields.io/badge/Caddy-2.10-1F88C0?logo=caddy&logoColor=white)
 
-## Current status
+**Alpine Fitness** is a full-stack Android health and fitness management platform powered by **Kotlin / Jetpack Compose** and **Java 21 / Spring Boot**. It integrates multi-dimensional wellness tracking, multimodal AI food photo recognition, a streaming Hybrid-RAG & tool-calling AI Health Advisor, and coach-client training plan workflows.
 
-Stage 1 is complete:
+---
 
-- Spring Boot modular-monolith skeleton with Actuator, JPA, Flyway, and MySQL configuration.
-- Initial schema for users, wellness records, chat history, and recommendations.
-- Jetpack Compose Android skeleton that calls the backend health endpoint.
-- Docker Compose development environment.
+## Tech Stack
 
-Backend slice B1 is also complete:
+### Overview
 
-- BCrypt client registration and username/email login.
-- HS256 JWT access tokens and stateless API protection.
-- First-login onboarding question catalog and private user profile.
-- Login responses expose `onboardingRequired` so Android can enforce the onboarding flow.
+| Layer | Technologies |
+| :--- | :--- |
+| **Android Client** | Kotlin 2.4.0, Jetpack Compose (BOM `2025.12.01`), Material 3, Navigation Compose 2.9.8, ViewModel & `StateFlow` (MVVM), Android Gradle Plugin 9.0.0 (`minSdk 26`, `targetSdk 36`) |
+| **Networking & Media (Android)** | Retrofit 3.0.0, Moshi 1.15.2, OkHttp (REST & SSE streaming), CameraX 1.6.1, Coil 3.5.0, Multiplatform Markdown Renderer |
+| **On-Device Security & System** | Android Keystore (`AES-GCM` encrypted JWT session persistence), `AlarmManager` & `BroadcastReceiver` (`BOOT_COMPLETED` persistent local reminders) |
+| **Backend API** | Java 21, Spring Boot 3.5.12 (Modular Monolith), Spring Web MVC (`SseEmitter`), Spring Data JPA / Hibernate, Jakarta Bean Validation, Spring Boot Actuator, Maven |
+| **Authentication & Security** | Spring Security, OAuth2 Resource Server, Stateless HS256 JWT, BCrypt password hashing, Role-based access control (`CLIENT` / `COACH`) |
+| **Database & Migrations** | MySQL 8.4, Flyway (22 versioned SQL migrations, `V1`–`V22`), Hibernate `ddl-auto=validate`, H2 (in-memory test database) |
+| **AI, RAG & Agent Pipeline** | OpenAI-compatible Chat & Vision LLM APIs, `text-embedding-3-small` (512-dim embeddings), Hybrid RAG (MySQL JSON vector storage + in-memory cosine similarity + 30-day statistical anomaly detection), Custom Tool-Calling Agent Orchestrator with confirmation workflow |
+| **Deployment & DevOps** | Multi-stage Docker builds (Temurin 21 JRE Alpine, non-root runtime), Docker Compose, Caddy 2.10 (auto-HTTPS, zstd/gzip, unbuffered SSE reverse proxy) |
+| **Testing** | JUnit 4, `kotlinx-coroutines-test`, Spring Boot Test (`MockMvc` / H2) |
 
-Backend slice B2 built-in trackers are complete:
+---
 
-- Food, weight, workout, steps, sleep, and water type metadata.
-- JWT-owned tracker entry create, read, update, delete, pagination, type filtering, and date filtering.
-- Type-specific units and validation.
-- A built-in bilingual food catalog with server-calculated calories, protein, carbohydrates, fat, and fiber.
-- Camera-assisted food recognition through a backend-only OpenAI Responses API integration. AI estimates must be reviewed and confirmed before they are saved.
-
-Android core flow is implemented:
-
-- Registration/login, encrypted JWT session restore, first-login onboarding, and logout.
-- Home page for the six built-in trackers, with a current-health summary linked to the private health profile.
-- Health profile cards for height, latest weight, BMI, estimated basal metabolism, estimated moderate-intensity heart-rate zone, and weight-goal progress.
-- A scrollable height editor and direct routing from the weight card to the Weight tracker.
-- Per-tracker month calendars, dates-with-data markers, seven-day charts, selected-day summaries, and today-only editing.
-- A dedicated food flow with catalog search, serving weights, automatic nutrient totals, calendar/chart views, and CameraX photo capture.
-- Bottom navigation between trackers and persisted coach chat; active conversations poll for new messages every three seconds.
-- Three primary tabs: Home, AI Advisor, and Coach. The AI advisor persists chat and receives private profile plus recent tracker context through the backend-only Responses API integration.
-- Avatar-based account management for profile access, a persisted daily local-notification reminder, and logout.
-- One global date picker controls the day shown by Home, tracker details, and Food instead of repeating calendars on each tracker screen.
-- A reference-style Food calorie card showing intake, remaining estimated budget, exercise-calorie availability, and carbohydrate/protein/fat progress.
-- Navigation Compose with debug API base URL `http://10.0.2.2:18080/`.
-
-The Android core flow has been interaction-tested on a Pixel 10 Pro API 36.1 AVD: registration, onboarding, tracker create/edit/delete, calendar/chart navigation, coach messaging, encrypted session restore, logout, and login all passed.
-
-The project builds successfully, Flyway migrations run against MySQL 8.4, and the containerized health endpoint reports `UP`. Device capabilities, coach chat, and general AI recommendations remain later slices.
-
-## Repository layout
+## System Architecture
 
 ```text
-android-app/     Kotlin + Jetpack Compose client
-backend/         Java 21 + Spring Boot backend
-docs/            Architecture, API, and authorship records
-infra/           Infrastructure support files
+┌─────────────────────────────────────┐
+│       Android App (Kotlin)          │
+│  Jetpack Compose · MVVM · CameraX   │
+│  Retrofit/Moshi · Keystore AES-GCM  │
+└──────────────────┬──────────────────┘
+                   │ HTTPS / JSON + JWT + SSE
+                   ▼
+┌─────────────────────────────────────┐
+│        Caddy 2.10 Reverse Proxy     │
+│   Auto TLS · Unbuffered SSE Stream  │
+└──────────────────┬──────────────────┘
+                   │
+                   ▼
+┌──────────────────────────────────────────────────────────┐
+│          Spring Boot 3.5 Modular Monolith (Java 21)      │
+│  auth · onboarding · tracker · food · plan · chat        │
+│  advisor (Hybrid RAG + Tool-Calling Agent + SseEmitter)  │
+└───────────────┬──────────────────────────┬───────────────┘
+                │                          │ Backend-Only Keys
+                ▼                          ▼
+┌───────────────────────────┐  ┌───────────────────────────┐
+│   MySQL 8.4 + Flyway      │  │   External AI Providers   │
+│  Relational Data + JSON   │  │  Chat LLM · Vision LLM ·  │
+│  512-dim Vector Storage   │  │  Embedding API            │
+└───────────────────────────┘  └───────────────────────────┘
 ```
 
-## Prerequisites
+### Architectural Highlights
 
-- Java 21 or newer (the build targets Java 21)
-- Docker Desktop
-- Android SDK API 36.1
+- **Modular Monolith Backend**: Clean domain boundaries across `auth`, `onboarding`, `tracker`, `food`, `plan`, `chat`, `advisor`, and `common` packages, enforcing server-side JWT ownership checks so the client never supplies or spoofs `userId`.
+- **Hybrid RAG + Streaming AI Agent**:
+  - **Semantic + Structured Retrieval**: Incrementally generates weekly reports, monthly reports, and conversation summaries, embeds them into 512-dim vectors (`text-embedding-3-small`) stored in MySQL `JSON` columns, and combines Top-K cosine similarity search with 30-day tracker aggregations and ±2σ anomaly detection. Includes silent graceful degradation when embedding services are unavailable.
+  - **Tool-Calling Agent**: Custom `AiAgentOrchestrator` with `ToolRegistry` and `ToolConfirmationRegistry` supporting 7 tools (querying/updating profile and CRUD on tracker/food entries), streamed over Server-Sent Events (`SseEmitter`) with Caddy `flush_interval -1`.
+- **Multimodal Food Recognition**: Android `CameraX` captures meal photos and uploads them to the backend Vision LLM pipeline for dish identification, portion estimation, and macronutrient calculation with a user review-before-save flow.
+- **Security by Design**: API keys for LLM/Embedding providers remain strictly server-side; Android encrypts persisted JWT sessions using non-exportable Android Keystore `AES-GCM` keys; release builds enforce HTTPS (`usesCleartextTraffic="false"`).
 
-The Android minimum SDK is provisionally set to 26 and must be confirmed by the team. Emulator traffic uses `http://10.0.2.2:18080` only in debug builds; release builds continue to require HTTPS.
+---
 
-## Run the backend stack
+## Core Features
 
-```powershell
-Copy-Item .env.example .env
-docker compose up --build
-```
+- **7 Health Trackers**: Food, Weight (BMI, body fat, goal trajectory), Workout (31 activities across 9 categories with calorie estimation), Steps, Water, Sleep, and Medication — unified under a global date picker with 7-day trend charts.
+- **AI Food Photo Analysis & Nutrition Catalog**: CameraX photo capture for AI macro estimation alongside a searchable bilingual food catalog.
+- **AI Health Advisor**: Multi-session Markdown-rendered streaming chat with personalized RAG context and executable agent tools.
+- **Coach & Training Plans**: Role-based workflows where coaches publish multimedia workout plans (images/videos) and communicate with subscribed clients via in-app messaging.
+- **Health Profile & Reminders**: BMR, target heart-rate zone, BMI scale, and reboot-persistent local notifications for daily check-ins and sleep/wake schedules.
 
-To enable food-photo analysis, set backend-only AI credentials in the untracked `.env` file. Food-photo analysis can use the shared `LLM_API_KEY` / `LLM_MODEL`, or its own `FOOD_LLM_API_KEY` / `FOOD_LLM_MODEL` / `FOOD_LLM_API_BASE_URL` override. For Doubao Ark OpenAI-compatible Responses usage, set `FOOD_LLM_API_BASE_URL=https://ark.cn-beijing.volces.com/api/coding/v3` and `FOOD_LLM_MODEL=doubao-seed-2-0-lite-260428`. Do not use `https://ark.cn-beijing.volces.com/api/v3` for this project because it can incur extra charges. Keys are used only by the backend and must never be embedded in the Android app.
-
-Backend health: `http://localhost:18080/actuator/health`
-
-The project defaults to host port 18080 because port 8080 is occupied in the current development environment. Override `BACKEND_PORT` and Android `-PAPI_BASE_URL` together when using another port.
-
-## Verify locally
-
-```powershell
-cd backend
-.\mvnw.cmd test
-
-cd ..\android-app
-.\gradlew.bat testDebugUnitTest assembleDebug
-```
-
-Do not commit `.env`, API keys, JWT secrets, APK files, build directories, or database volumes.
-
-## Configuration still required
-
-- Team name, member names, feature ownership, and final authorship mapping.
-- Confirmed Android minimum SDK and final physical-device demo target.
-- A backend-only OpenAI API credential for live food-photo analysis.
-- Decision on optional Python agentic AI.
-
-No health advice produced by this project should be presented as medical diagnosis, prescription, or emergency care.
+---
