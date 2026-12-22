@@ -1,0 +1,33 @@
+-- Stable Pexels stock photos for each food catalog item.
+-- URLs point to specific Pexels photos that are free to use (Pexels license).
+-- Using ?auto=compress&cs=tinysrgb&w=640 for mobile-optimized size.
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/5769376/pexels-photo-5769376.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 1;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/5704254/pexels-photo-5704254.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 2;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/675951/pexels-photo-675951.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 3;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/36292349/pexels-photo-36292349.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 4;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/6426095/pexels-photo-6426095.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 5;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/4110225/pexels-photo-4110225.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 6;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/4518604/pexels-photo-4518604.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 7;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/36346840/pexels-photo-36346840.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 8;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/5114289/pexels-photo-5114289.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 9;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/4071738/pexels-photo-4071738.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 10;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/28354523/pexels-photo-28354523.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 11;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/104884/pexels-photo-104884.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 12;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/7456548/pexels-photo-7456548.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 13;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/27961865/pexels-photo-27961865.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 14;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/7879960/pexels-photo-7879960.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 15;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/5374415/pexels-photo-5374415.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 16;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/4887985/pexels-photo-4887985.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 17;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/15880830/pexels-photo-15880830.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 18;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/30543146/pexels-photo-30543146.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 19;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/33159937/pexels-photo-33159937.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 20;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/1765022/pexels-photo-1765022.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 21;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/5620413/pexels-photo-5620413.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 22;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/4127704/pexels-photo-4127704.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 23;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/6003907/pexels-photo-6003907.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 24;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/8611766/pexels-photo-8611766.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 25;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/25745506/pexels-photo-25745506.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 26;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/34448992/pexels-photo-34448992.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 27;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/30204265/pexels-photo-30204265.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 28;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/37006558/pexels-photo-37006558.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 29;
+UPDATE food_catalog_items SET image_url = 'https://images.pexels.com/photos/19969488/pexels-photo-19969488.jpeg?auto=compress&cs=tinysrgb&w=640' WHERE id = 30;
